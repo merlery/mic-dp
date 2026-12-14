@@ -2,11 +2,11 @@ from setuptools import setup, find_packages
 
 setup(
     name="mic_dp",
-    version="0.1",
-    packages=find_packages(),
+    version="0.3.3",
+    packages=find_packages(include=["mic_dp", "mic_dp.*"]),
     install_requires=[
         "diffprivlib",
-        "scikit-learn",
+        "scikit-learn<1.8",
         "pandas",
         "numpy",
         "matplotlib",
@@ -15,13 +15,13 @@ setup(
         "lifelines",
         "statsmodels"
     ],
-    author="Jane Doe",
-    author_email="janedoe@somewhere.com",
+    author="Wenjun Yang, Eyhab Al-masri, Olivera Kotevska",
+    author_email="wy927@uw.edu, ealmasri@uw.edu, kotevskao@ornl.gov",
     description="A Python package for maximum information coefficient differential privacy",
-    long_description=open("README.md").read(),
+    long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
     keywords="differential-privacy mic machine-learning privacy-preserving feature-selection",
-    url="",
+    url="https://github.com/uwtintres/mic-dp",
     classifiers=[
         "Programming Language :: Python :: 3",
         "License :: OSI Approved :: MIT License",

@@ -17,17 +17,16 @@ Our experiments show that MIC-guided DP mechanisms consistently outperform Pears
 You can install the package directly from PyPI:
 
 ```bash
-pip install micdp
+pip install mic-dp
 ```
 
-<!--Or install from source:
+Or install from source:
 
 ```bash
-git clone https://github.com/merlery/mic_dp.git
-cd mic_dp
+git clone https://github.com/uwtintres/mic-dp.git
+cd mic-dp
 pip install -e .
 ```
--->
 ## Quick Start
 
 Here's a simple example of how to use `mic_dp` for supervised learning:
@@ -36,7 +35,7 @@ Here's a simple example of how to use `mic_dp` for supervised learning:
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import MinMaxScaler
-from mic_dp.core import (
+from mic_dp import (
     noise_scaling_MIC, 
     calculate_sensitivity, 
     correlated_dp_gaussian,
@@ -51,7 +50,7 @@ X_norm = pd.DataFrame(MinMaxScaler().fit_transform(X), columns=X.columns)
 y = df['target_column']  # Your target variable
 
 # Calculate MIC-based noise scaling factors
-noise_factors = noise_scaling_MIC(y, X_norm, amplification_factor=5)
+noise_factors = noise_scaling_MIC(y, X_norm, factor=5)
 
 # Calculate sensitivity for each feature
 sensitivity = calculate_sensitivity(X_norm)
@@ -108,6 +107,29 @@ MIC-guided noise scaling consistently outperforms conventional approaches in pre
 - `correlated_dp_laplace(X, noise_factors, sensitivity, epsilon, delta)`: Apply Laplace differential privacy with custom noise scaling
 - `feature_selection(percentage, X, noise_scaling_factor)`: Select features based on their noise scaling factors
 - `mean_absolute_error(y_true, y_pred)`: Calculate mean absolute error between true and predicted values
+
+## How to Cite
+
+If you use this package, please cite the article:
+
+```bibtex
+@article{yang2025micdp,
+  author  = {Wenjun Yang and Eyhab Al-Masri and Olivera Kotevska},
+  title   = {{MIC-DP}: A Scalable Correlation-Aware Differential Privacy Framework for High-Dimensional Data},
+  journal = {IEEE Transactions on Privacy},
+  volume  = {2},
+  pages   = {131--143},
+  year    = {2025},
+  doi     = {10.1109/TP.2025.3620376}
+}
+```
+
+## Requirements
+
+Python 3.7 or later, CPU only. Dependencies are installed with the package (see `setup.py`). scikit-learn
+must be below 1.8, because `diffprivlib` 0.6.6 does not import with newer versions (tested with Python 3.13,
+scikit-learn 1.7.2, diffprivlib 0.6.6). To release a new
+version, see [RELEASING.md](RELEASING.md).
 
 ## License
 
