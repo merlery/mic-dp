@@ -108,6 +108,21 @@ MIC-guided noise scaling consistently outperforms conventional approaches in pre
 - `feature_selection(percentage, X, noise_scaling_factor)`: Select features based on their noise scaling factors
 - `mean_absolute_error(y_true, y_pred)`: Calculate mean absolute error between true and predicted values
 
+## Known Issues
+
+Version 0.3.3 fixes the packaging only: releases 0.3 to 0.3.2 on PyPI were uploaded without the `mic_dp` module and
+cannot be imported. The algorithm is unchanged. Three points in `mic_dp/core.py` are known and not yet resolved:
+
+1. `calculate_mic_with_target` (used by `noise_scaling_MIC`) estimates the dependence with mutual information
+   (`sklearn.feature_selection.mutual_info_regression`), not with the Maximal Information Coefficient.
+2. `correlated_dp_gaussian` and `correlated_dp_laplace` compute `x + mech.randomise(x) * factor`. Since
+   `randomise(x)` returns `x` plus noise, a scaled copy of the value is added as well as the scaled noise.
+3. After normalization, the feature with the highest score has a noise factor of 0 and is returned unchanged.
+
+Because of points 2 and 3, the output of this version should not be relied on for a formal differential privacy
+guarantee. The revised mechanism of the dissertation (fixed-grid MIC with a proven sensitivity and a weighted
+Gaussian mechanism) is in https://github.com/nmaislab/CUDP, folder `ch4_micdp`.
+
 ## How to Cite
 
 If you use this package, please cite the article:
